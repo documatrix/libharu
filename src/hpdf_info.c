@@ -70,6 +70,26 @@ HPDF_Info_SetInfoAttr (HPDF_Dict        info,
 }
 
 
+HPDF_STATUS
+HPDF_Info_RemoveInfoAttr (HPDF_Dict      info,
+                          HPDF_InfoType  type)
+{
+    HPDF_STATUS ret;
+
+    HPDF_PTRACE((" HPDF_Info_RemoveInfoAttr\n"));
+
+    if (type >= HPDF_INFO_EOF)
+        return HPDF_SetError (info->error, HPDF_INVALID_PARAMETER, 0);
+
+    /* Removing an entry which does not exist is not an error. */
+    ret = HPDF_Dict_RemoveElement (info, InfoTypeToName (type));
+    if (ret == HPDF_DICT_ITEM_NOT_FOUND)
+        ret = HPDF_OK;
+
+    return ret;
+}
+
+
 const char*
 HPDF_Info_GetInfoAttr (HPDF_Dict      info,
                        HPDF_InfoType  type)

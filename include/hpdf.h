@@ -934,6 +934,12 @@ HPDF_GetInfoAttr (HPDF_Doc        pdf,
                   HPDF_InfoType   type);
 
 
+/* Removes the entry from the info dictionary (e. g. the default producer). */
+HPDF_EXPORT(HPDF_STATUS)
+HPDF_RemoveInfoAttr (HPDF_Doc        pdf,
+                     HPDF_InfoType   type);
+
+
 HPDF_EXPORT(HPDF_STATUS)
 HPDF_SetInfoDateAttr (HPDF_Doc        pdf,
                       HPDF_InfoType   type,
