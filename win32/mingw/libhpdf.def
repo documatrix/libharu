@@ -207,6 +207,7 @@ EXPORTS
  HPDF_Page_TextWidth@8               = HPDF_Page_TextWidth
  HPDF_Page_WriteComment@8            = HPDF_Page_WriteComment
  HPDF_ReadFromStream@12              = HPDF_ReadFromStream
+ HPDF_RemoveInfoAttr@8               = HPDF_RemoveInfoAttr
  HPDF_ResetError@4                   = HPDF_ResetError
  HPDF_ResetStream@4                  = HPDF_ResetStream
  HPDF_SaveToFile@8                   = HPDF_SaveToFile

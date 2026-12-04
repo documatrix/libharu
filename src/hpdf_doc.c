@@ -2229,6 +2229,26 @@ HPDF_SetInfoAttr  (HPDF_Doc          pdf,
 }
 
 
+HPDF_EXPORT(HPDF_STATUS)
+HPDF_RemoveInfoAttr  (HPDF_Doc        pdf,
+                      HPDF_InfoType   type)
+{
+    HPDF_STATUS ret;
+    HPDF_Dict info = GetInfo (pdf);
+
+    HPDF_PTRACE((" HPDF_RemoveInfoAttr\n"));
+
+    if (!info)
+        return HPDF_CheckError (&pdf->error);
+
+    ret = HPDF_Info_RemoveInfoAttr (info, type);
+    if (ret != HPDF_OK)
+        return HPDF_CheckError (&pdf->error);
+
+    return ret;
+}
+
+
 HPDF_EXPORT(const char*)
 HPDF_GetInfoAttr  (HPDF_Doc        pdf,
                    HPDF_InfoType   type)
