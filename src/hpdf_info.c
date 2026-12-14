@@ -78,7 +78,7 @@ HPDF_Info_RemoveInfoAttr (HPDF_Dict      info,
 
     HPDF_PTRACE((" HPDF_Info_RemoveInfoAttr\n"));
 
-    if (type >= HPDF_INFO_EOF)
+    if (type < 0 || type >= HPDF_INFO_EOF)
         return HPDF_SetError (info->error, HPDF_INVALID_PARAMETER, 0);
 
     /* Removing an entry which does not exist is not an error. */
