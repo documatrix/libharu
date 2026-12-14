@@ -201,6 +201,7 @@ EXPORTS
     HPDF_Page_TextRect
     HPDF_Page_TextWidth
     HPDF_ReadFromStream
+    HPDF_RemoveInfoAttr
     HPDF_ResetError
     HPDF_ResetStream
     HPDF_SaveToFile

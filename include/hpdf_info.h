@@ -39,6 +39,11 @@ HPDF_Info_GetInfoAttr (HPDF_Dict      info,
 
 
 HPDF_STATUS
+HPDF_Info_RemoveInfoAttr (HPDF_Dict      info,
+                          HPDF_InfoType  type);
+
+
+HPDF_STATUS
 HPDF_Info_SetInfoDateAttr (HPDF_Dict      info,
                            HPDF_InfoType  type,
                            HPDF_Date      value);
