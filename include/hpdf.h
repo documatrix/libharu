@@ -740,6 +740,11 @@ HPDF_FieldAnnot_SetAlternateFieldName (HPDF_Annotation  annot,
                                        HPDF_Encoder     encoder);
 
 HPDF_EXPORT(HPDF_STATUS)
+HPDF_FieldAnnot_SetFieldName_Unicode (HPDF_Annotation  annot,
+                                      const char*      name,
+                                      HPDF_UINT16      unicode_len);
+
+HPDF_EXPORT(HPDF_STATUS)
 HPDF_ProjectionAnnot_SetExData(HPDF_Annotation annot, HPDF_ExData exdata);
 
 
