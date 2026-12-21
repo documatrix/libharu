@@ -1262,6 +1262,20 @@ HPDF_ProjectionAnnot_SetExData(HPDF_Annotation annot, HPDF_ExData exdata)
 	return ret;
 }
 
+/*
+ * Replaces the partial field name (T) of a form field with an UTF-16BE encoded
+ * name. The byte order marker is added when the string is written.
+ */
+HPDF_EXPORT(HPDF_STATUS)
+HPDF_FieldAnnot_SetFieldName_Unicode (HPDF_Annotation  annot,
+                                      const char*      name,
+                                      HPDF_UINT16      unicode_len)
+{
+    HPDF_PTRACE((" HPDF_FieldAnnot_SetFieldName_Unicode\n"));
+
+    return HPDF_Dict_Add (annot, "T", HPDF_String_New_Unicode (annot->mmgr, name, unicode_len));
+}
+
 HPDF_EXPORT(HPDF_STATUS)
 HPDF_FieldAnnot_SetAlternateFieldName (HPDF_Annotation  annot,
                                        const char*      name,
